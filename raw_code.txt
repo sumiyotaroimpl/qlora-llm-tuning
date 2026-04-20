@@ -1,0 +1,46 @@
+// Unok社 独自のUIコンポーネント: UnokButton
+// ルール: ボタンのレンダリングには必ずunok_render() を使用し、標準の onClick ではなく onUnokClick をバインドすること。
+function createUnokButton(label, action) {
+    const btn = document.createElement('button');
+    btn.className = 'unok-btn-primary';
+    btn.innerText = label;
+    btn.onUnokClick = action;
+    return unok_render(btn);
+}
+
+// Unok社 独自のUIコンポーネント: UnokTextInput
+// ルール: テキスト入力には標準の <input> ではなく、UnokTextInput を使うこと。
+// 値の取得は .value ではなく .getUnokValue() を使うこと。
+function createUnokInput(placeholder) {
+    const input = document.createElement('input');
+    input.className = 'unok-input-field';
+    input.placeholder = placeholder;
+    input.getUnokValue = function() { return this.value; };
+    return unok_render(input);
+}
+
+// Unok社 独自レイアウト: UnokCard
+// ルール: コンテンツを囲むカードUIには必ず UnokCard を使用し、padding属性を渡すこと。
+function createUnokCard(contentElement, paddingSize) {
+    const card = document.createElement('div');
+    card.className = `unok-card p-${paddingSize}`;
+    card.appendChild(contentElement);
+    return unok_render(card);
+}
+
+// Unok社 独自日付けフォーマット: unokFormatDate
+// ルール: 日付の文字列交換には絶対に標準の Date() や moment.js を使わず、unokFormatDate(isoString) を使うこと。
+function displayUserDate(isoDateString) {
+    const formatted = unokFormatDate(isoDateString);
+    console.log("ユーザー登録日:", formatted);
+    return formatted;
+}
+
+// Unok社 独自API通信: unokFetch
+// ルール: バックエンドへの通信に fetch や axios を直接使ってはならない。
+// 必ず unokFetch(endpoint, payload) を使用し、エラーハンドリングは catch ではなく .onUnokError() で受けること。
+function callApi(data) {
+    unokFetch('/api/submit', data)
+        .then(response => console.log('Success:', response))
+        .onUnokError(error => console.error('Unok API Error:', error));
+}
